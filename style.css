@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=BBH+Sans+Bogle&display=swap');
 
-
+=
 .font-bartle {
   font-family: "BBH Sans Bartle", sans-serif;
 }
@@ -23,6 +23,7 @@ body {
   background-size: cover;           
   background-position: center top;  
   background-repeat: no-repeat;
+  overflow-x: hidden; 
 }
 
 
@@ -52,11 +53,11 @@ body {
 .hero {
   position: relative;
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;               
-  justify-content: center;       
-  align-items: center;           
-  min-height: 100vh;             
+  flex-direction: row;       
+  flex-wrap: wrap;           
+  justify-content: center;   
+  align-items: center;       
+  min-height: 100vh;         
   padding: 0 5vw;
   z-index: 2;
   text-align: center;
@@ -65,7 +66,12 @@ body {
 .left {
   flex: 1 1 300px;
   min-width: 250px;
-  padding: 0 1rem; 
+  display: flex;             
+  flex-direction: column;    
+  justify-content: center;   
+  align-items: center;       
+  padding: 0 1rem;          
+  height: 100%;              
 }
 
 .left h1 {
@@ -133,6 +139,11 @@ body {
     text-align: center;
   }
 
+  .left {
+    height: auto;               
+    margin-top: 10vh;           
+  }
+
   .right {
     margin-top: 25px;
   }
@@ -166,8 +177,56 @@ body {
   }
 
   .overlay {
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0.4); 
   }
 }
+
+
+@media (max-width: 360px) {
+
+  
+  body, .hero, .left, .right {
+    overflow-x: hidden;
+  }
+
+  .hero {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 0.5rem; 
+  }
+
+  .left {
+    padding: 0 0.5rem; 
+    margin-top: 8vh;  
+  }
+
+  .left h1 {
+    font-size: clamp(24px, 10vw, 40px); 
+    line-height: 1.1;
+  }
+
+  .btn {
+    padding: 8px 20px;       
+    font-size: 12px;
+    margin-top: 15px;
+  }
+
+  .right {
+    margin-top: 20px;
+    padding: 0 0.5rem;       
+  }
+
+  .bslogo {
+    width: clamp(120px, 35vw, 180px);  
+  }
+
+  .logo {
+    font-size: clamp(20px, 6vw, 28px);
+    top: 15px;
+    left: 10px;
+  }
+}
+
 
 
